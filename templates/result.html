@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Insights | Nexus Predict</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .result-container {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-glow {
+      position: absolute;
+      bottom: -10%;
+      right: 50%;
+      transform: translateX(50%);
+      width: 60%;
+      height: 200px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+      filter: blur(80px);
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero-glow"></div>
+
+<div class="container py-5 result-container">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-6 col-md-8">
+      
+      <div class="glass-card shadow-lg text-center border-0 p-5">
+        
+        {% if error %}
+          <div class="mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-exclamation-triangle-fill text-danger mb-3" viewBox="0 0 16 16">
+              <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+            <h2 class="text-white">Analysis Error</h2>
+            <p class="text-muted mb-4">{{ error }}</p>
+          </div>
+        {% else %}
+          <p class="text-uppercase tracking-wider text-muted small fw-bold mb-2">{{ target_label }}</p>
+          <h1 class="display-6 fw-bold mb-0 text-white">{{ algorithm }}</h1>
+          
+          <div class="prediction-value py-4">
+            {{ prediction }}
+          </div>
+
+          <div class="mb-5 text-start bg-dark bg-opacity-25 rounded-4 p-4 mt-2">
+            <p class="text-muted small fw-bold mb-3">INPUT PARAMETERS</p>
+            <div class="d-flex flex-wrap">
+              {% for key, val in inputs.items() %}
+                <span class="input-tag">{{ key }}: <span class="text-white">{{ val }}</span></span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="mt-4">
+          <a href="/" class="btn btn-primary px-5 py-3 text-uppercase tracking-widest w-100">
+            Run New Prediction
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-5 text-center">
+        <a href="/" class="text-muted text-decoration-none small">&larr; Return to Dashboard</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
